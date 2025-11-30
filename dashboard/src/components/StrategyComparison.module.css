@@ -1,0 +1,91 @@
+.container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.container h2 {
+  margin-top: 0;
+  color: #333;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 10px;
+}
+
+.error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border: 1px solid #f5c6cb;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  background-color: #e2e6ea;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.name {
+  font-weight: 500;
+  color: #007bff;
+}
+
+.positive {
+  background-color: #f0f8f0;
+}
+
+.negative {
+  background-color: #fff0f0;
+}
+
+.posValue {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.negValue {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.noData {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+  font-style: italic;
+}

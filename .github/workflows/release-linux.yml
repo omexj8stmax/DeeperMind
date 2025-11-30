@@ -1,0 +1,80 @@
+name: Binary Release for Linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tesseract
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr libtesseract-dev
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.11
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements_linux.txt
+
+      - name: Generate Trial License
+        run: |
+          pyarmor licenses --new trial-license
+          pyarmor licenses --expired-days=7 --bind-file trial-license license.lic
+
+      - name: Run PyArmor and PyInstaller
+        run: |
+          pyarmor gen --pack poker/main.spec poker/main.py
+
+      - name: Copy License
+        run: |
+          cp license.lic poker/dist/main/license.lic
+
+      - name: Prepare distribution for Linux
+        run: |
+          cd poker
+          mkdir -p dist/main/log
+          mkdir -p dist/main/pics
+          mkdir -p dist/main/log/screenshots
+          cp icon.ico dist/main/poker.ico
+          cp config_default.ini dist/main/config.ini
+          cp -r vboxapi dist/main/vboxapi/
+      
+      - name: Build .deb package
+        run: |
+          sudo apt-get install -y fakeroot
+          mkdir -p debian/usr/local/bin
+          mkdir -p debian/DEBIAN
+          cp poker/control debian/DEBIAN/control
+          cp -r poker/dist/main/* debian/usr/local/bin/
+          fakeroot dpkg-deb --build debian
+          mv debian.deb DeeperMind-linux.deb
+
+      - name: Create Release for Linux
+        id: create_release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: DeeperMind-linux-${{ github.run_number }}
+          release_name: Linux Release ${{ github.run_number }}
+          draft: false
+          prerelease: false
+
+      - name: Upload .deb to Release
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: DeeperMind-linux.deb
+          asset_name: DeeperMind-linux.deb
+          asset_content_type: application/vnd.debian.binary-package

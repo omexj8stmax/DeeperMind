@@ -1,0 +1,8 @@
+Package: deepermind
+Version: 1.0.0
+Section: games
+Priority: optional
+Architecture: all
+Maintainer: Your Name <you@example.com>
+Description: A poker bot.
+Depends: libtesseract-dev, tesseract-ocr
